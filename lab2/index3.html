@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Топ 5 лучших фильмов (по версии paramountcomedy.ru)</h1>
+    </header>
+
+    <div id="citate">
+      <!-- цитата 1 --><br />
+      <p>А она — подошла к столу и выпила, залпом, ещё сто пятьдесят, ибо она была совершенна, а совершенству нет предела (В.Ерофеев).</p>
+      <!-- цитата 2 --><br />
+      <p>Хорошо идти, когда зовут. Ужасно — когда не зовут. Однако лучше всего, когда зовут, а ты не идёшь (С.Довлатов).</p>
+      <!-- цитата 3 --><br />
+      <p>Замечательный день сегодня. То ли чай пойти выпить, то ли повеситься (А.Чехов).</p>
+    </div>
+
+    <script>
+      let body = document.body;
+      let header = body.firstElementChild;
+      let div = header.nextElementSibling;
+
+      let nodes = div.childNodes;
+
+      console.log(nodes);
+
+      // Подробный вывод для понимания структуры
+      console.log('=== Детальный разбор узлов ===');
+      for (let i = 0; i < nodes.length; i++) {
+        let node = nodes[i];
+        let type = '';
+        let content = '';
+
+        if (node.nodeType === Node.TEXT_NODE) {
+          type = 'text';
+          content = `"${node.nodeValue.trim()}"`;
+        } else if (node.nodeType === Node.COMMENT_NODE) {
+          type = 'comment';
+          content = `"${node.nodeValue.trim()}"`;
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          type = node.nodeName.toLowerCase();
+          content = `<${type}>`;
+        }
+
+        console.log(`${i + 1}. ${type} ${content}`);
+      }
+    </script>
+  </body>
+</html>

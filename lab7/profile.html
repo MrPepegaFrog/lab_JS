@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Управляющие конструкции</h1>
+    </header>
+    <script src="personnel.js"></script>
+    <script>
+      let user = JSON.parse(window.name);
+
+      let found = null;
+
+      for (let i = 0; i < personnel.length; i++) {
+        let p = personnel[i];
+        if (p.authorization.login === user.login && p.authorization.password === user.password) {
+          found = p.info;
+          break;
+        }
+      }
+
+      if (found) {
+        document.write('<div class="Wrapper">');
+        document.write('<div class="container">');
+        document.write('<h2>Добро пожаловать в личный кабинет</h2>');
+        document.write('<h3>' + found.surname + ' ' + found.name + ' ' + found.patronymic + ' (id = ' + found.id_personnel + ')</h3>');
+        document.write('<img src="' + found.img + '" alt="Фото" width="200"><br>');
+        document.write('<p><b>Должность:</b> ' + found.post + '</p>');
+        document.write('<p><b>Категория:</b> ' + found.category + '</p>');
+        document.write('<p><b>Уровень образования:</b> ' + found.level_edu + '</p>');
+        document.write('<p><b>Опыт работы в колледже:</b> ' + found.experience_college + '</p>');
+        document.write('<p><b>Общий опыт работы:</b> ' + found.experience_total + '</p>');
+        document.write('<p><b>Email:</b> ' + found.email + '</p>');
+        document.write('</div>');
+        document.write('</div>');
+      } else {
+        console.log('Ошибка аутентификации пользователя');
+        console.log('Error. Неверный логин или пароль');
+
+        document.write('<h2>Ошибка аутентификации пользователя</h2>');
+        document.write('<p>Служебное сообщение: Error. Неверный логин или пароль</p>');
+      }
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

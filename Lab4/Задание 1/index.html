@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <style>
+      .wrapper {
+        display: flex;
+        justify-content: space-around;
+        width: 80%;
+        margin: 0 auto;
+      }
+
+      .card {
+        width: 30%;
+        padding: 1% 0;
+        border: 1px solid lightgray;
+        border-radius: 10px;
+        box-shadow: 5px 5px 10px lightgray;
+      }
+
+      img {
+        display: block;
+        width: 60%;
+        margin: 2% auto;
+      }
+
+      span {
+        display: block;
+        margin-left: 7%;
+        margin-bottom: 1%;
+      }
+
+      hr {
+        border: 1px solid lightgray;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">JSON представление данных</h1>
+    </header>
+
+    <div id="content"></div>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+    <script src="./product.js"></script>
+
+    <script>
+      const contentDiv = document.getElementById('content');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'wrapper';
+      productJSON.forEach((product) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        card.innerHTML = `
+				<img src="${`images/${product.image}`}" alt="${product.title}">
+				<span><strong>Название:</strong> ${product.title}</span>
+				<span><strong>Бренд:</strong> ${product.brand}</span>
+				<span><strong>Цвет:</strong> ${product.color}</span>
+				<span><strong>Страна:</strong> ${product.country}</span>
+				<span><strong>Капюшон:</strong> ${product.hood}</span>
+				<span><strong>Размер:</strong> ${product.size}</span>
+				<hr>
+				<span style="font-size: 18px; color: #d32f2f;"><strong>Цена:</strong> ${product.price} ₽</span>
+			`;
+
+        wrapper.appendChild(card);
+      });
+
+      contentDiv.appendChild(wrapper);
+    </script>
+  </body>
+</html>

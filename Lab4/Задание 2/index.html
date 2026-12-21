@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <style>
+      .wrapper {
+        display: flex;
+        width: 80%;
+        margin: 5% auto;
+      }
+
+      h1 {
+        margin: 0;
+        text-align: center;
+      }
+
+      .info {
+        width: 70%;
+        margin-left: 3%;
+      }
+
+      .img {
+        width: 30%;
+      }
+
+      p,
+      li {
+        font: 16px sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">JSON представление данных</h1>
+    </header>
+
+    <div id="content"></div>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+
+    <script>
+      let personJSON = {
+        surname: 'Морозова',
+        name: 'Екатерина',
+        patronymic: 'Владимировна',
+        post: 'Преподаватель',
+        category: 'Соответствие занимаемой должности',
+        experience: { total: 21.3, college: 14.5 },
+        courses: ['Профессия веб-разработчик', 'Fullstack разработчик'],
+        education: [
+          {
+            institution: 'Магнитогорский государственный технический университет им. Г. И. Носова (МГТУ)',
+            qualification: 'Информационные системы и технологии',
+            specialty: 'Безопасность киберфизических систем',
+            year_receipts: 1993,
+            year_release: 1998,
+          },
+          {
+            institution: 'Московский государственный университет имени М.В.Ломоносова',
+            qualification: 'Факультет вычислительной математики и кибернетики',
+            specialty: 'Прикладная математика и информатика',
+            year_receipts: 1990,
+            year_release: 2001,
+          },
+        ],
+      };
+
+      const wrapper = document.createElement('div');
+      wrapper.className = 'wrapper';
+
+      const imgDiv = document.createElement('div');
+      imgDiv.className = 'img';
+      const img = document.createElement('img');
+      img.src = './no-image.jpg';
+      img.alt = 'Фото';
+      imgDiv.appendChild(img);
+
+      const infoDiv = document.createElement('div');
+      infoDiv.className = 'info';
+
+      const h2 = document.createElement('h2');
+      h2.textContent = 'Портфолио';
+      infoDiv.appendChild(h2);
+
+      const fullName = document.createElement('p');
+      fullName.className = 'full-name';
+      fullName.textContent = `${personJSON.surname} ${personJSON.name} ${personJSON.patronymic}`;
+      infoDiv.appendChild(fullName);
+
+      const post = document.createElement('p');
+      post.innerHTML = `<strong>Должность:</strong> ${personJSON.post}`;
+      infoDiv.appendChild(post);
+
+      const category = document.createElement('p');
+      category.innerHTML = `<strong>Категория:</strong> ${personJSON.category}`;
+      infoDiv.appendChild(category);
+
+      const experienceTitle = document.createElement('p');
+      experienceTitle.innerHTML = '<strong>Опыт работы:</strong>';
+      infoDiv.appendChild(experienceTitle);
+
+      const experienceList = document.createElement('ul');
+      const expTotal = document.createElement('li');
+      expTotal.textContent = `Общий: ${personJSON.experience.total}`;
+      const expCollege = document.createElement('li');
+      expCollege.textContent = `Колледж: ${personJSON.experience.college}`;
+      experienceList.appendChild(expTotal);
+      experienceList.appendChild(expCollege);
+      infoDiv.appendChild(experienceList);
+
+      const coursesTitle = document.createElement('p');
+      coursesTitle.innerHTML = '<strong>Курсы:</strong>';
+      infoDiv.appendChild(coursesTitle);
+
+      const coursesList = document.createElement('ul');
+      personJSON.courses.forEach((course) => {
+        const li = document.createElement('li');
+        li.textContent = course;
+        coursesList.appendChild(li);
+      });
+      infoDiv.appendChild(coursesList);
+
+      const educationTitle = document.createElement('p');
+      educationTitle.innerHTML = '<strong>Образование:</strong>';
+      infoDiv.appendChild(educationTitle);
+
+      const educationList = document.createElement('ol');
+      personJSON.education.forEach((edu) => {
+        const li = document.createElement('li');
+        li.className = 'education-item';
+
+        const inst = document.createElement('div');
+        inst.textContent = edu.institution;
+        li.appendChild(inst);
+
+        const qual = document.createElement('div');
+        qual.innerHTML = `&nbsp;&nbsp;Квалификация: ${edu.qualification}`;
+        li.appendChild(qual);
+
+        const spec = document.createElement('div');
+        spec.innerHTML = `&nbsp;&nbsp;Специальность: ${edu.specialty}`;
+        li.appendChild(spec);
+
+        const yearRec = document.createElement('div');
+        yearRec.innerHTML = `&nbsp;&nbsp;Год поступления: ${edu.year_receipts}`;
+        li.appendChild(yearRec);
+
+        const yearRel = document.createElement('div');
+        yearRel.innerHTML = `&nbsp;&nbsp;Год выпуска: ${edu.year_release}`;
+        li.appendChild(yearRel);
+
+        educationList.appendChild(li);
+      });
+      infoDiv.appendChild(educationList);
+
+      wrapper.appendChild(imgDiv);
+      wrapper.appendChild(infoDiv);
+
+      document.getElementById('content').appendChild(wrapper);
+    </script>
+  </body>
+</html>

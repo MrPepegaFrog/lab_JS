@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Свойства узлов</h1>
+    </header>
+
+    <div id="content" style="display: none">
+      <div id="text">
+        Верьте аль не верьте, а жил на белом свете Федот-стрелец, удалой молодец. Был Федот ни красавец, ни урод, ни румян, ни бледен, ни
+        богат, ни беден, ни в парше, ни в парче, а так, вообче. Служба у Федота -- рыбалка да охота. Царю -- дичь да рыба, Федоту --
+        спасибо. Гостей во дворце -- как семян в огурце. Один из Швеции, другой из Греции, третий с Гавай -- и всем жрать подавай! Одному --
+        омаров, другому -- кальмаров, третьему -- сардин, а добытчик один! Как-то раз дают ему приказ: чуть свет поутру явиться ко двору.
+        Царь на вид сморчок, башка с кулачок, а злобности в ем -- агромадный объем. Смотрит на Федьку, как язвенник на редьку. На Федьке от
+        страха намокла рубаха, в висках застучало, в пузе заурчало, тут, как говорится, и сказке начало...
+      </div>
+
+      <div id="author">
+        <span>Леонид</span>
+        <span>Алексеевич</span>
+        <span>Филатов</span>
+      </div>
+
+      <div id="title">Про Федота-стрельца, удалого молодца</div>
+
+      <div id="date">1987</div>
+
+      <div id="characters">
+        <span>Федот</span>
+        <span>Маруся</span>
+        <span>Царь</span>
+        <span>Генерал</span>
+      </div>
+    </div>
+    <div align="center"><!-- вывод данных для задания 8 --></div>
+    <footer>
+      <h3 align="center">МпК, 2026</h3>
+    </footer>
+
+    <script>
+      let textDiv = document.querySelector('#text');
+      let authorDiv = document.querySelector('#author');
+      let titleDiv = document.querySelector('#title');
+      let dateDiv = document.querySelector('#date');
+      let charactersDiv = document.querySelector('#characters');
+
+      let authorSpans = authorDiv.getElementsByTagName('span');
+      let author = {
+        name: authorSpans[0].textContent.trim(),
+        patronymic: authorSpans[1].textContent.trim(),
+        surname: authorSpans[2].textContent.trim(),
+      };
+      let characterSpans = charactersDiv.getElementsByTagName('span');
+      let characters = [];
+      for (let i = 0; i < characterSpans.length; i++) {
+        characters.push(characterSpans[i].textContent.trim());
+      }
+      let bookObject = {
+        text: textDiv.textContent.trim(),
+        author: author,
+        title: titleDiv.textContent.trim(),
+        date: dateDiv.textContent.trim(),
+        characters: characters,
+      };
+      console.dir(bookObject);
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

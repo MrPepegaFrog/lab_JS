@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Доступ к элементам DOM</h1>
+    </header>
+    <h3>Топ 5 лучших фильмов (по версии paramountcomedy.ru)</h3>
+    <ol>
+      <li>
+        Зеленая миля:
+        <ul>
+          <li>режиссёр: Фрэнк Дарабонт</li>
+          <li>год: 1999</li>
+          <li>страна: США</li>
+        </ul>
+      </li>
+      <li>
+        Криминальное чтиво:
+        <ul>
+          <li>режиссёр: Квентин Тарантино</li>
+          <li>год: 1994</li>
+          <li>страна: США</li>
+        </ul>
+      </li>
+      <li>
+        Форрест Гамп:
+        <ul>
+          <li>режиссёр: Роберт Земекис</li>
+          <li>год: 1994</li>
+          <li>страна: США</li>
+        </ul>
+      </li>
+      <li>
+        Бойцовский клуб:
+        <ul>
+          <li>режиссёр: Дэвид Финчер</li>
+          <li>год: 1999</li>
+          <li>страна: США, Германия</li>
+        </ul>
+      </li>
+      <li>
+        Побег из Шоушенка:
+        <ul>
+          <li>режиссёр: Фрэнк Дарабонт</li>
+          <li>год: 1994</li>
+          <li>страна: США</li>
+        </ul>
+      </li>
+    </ol>
+    <h3>Цитаты любимых писателей</h3>
+    <div id="citate">
+      <p>А она — подошла к столу и выпила, залпом, ещё сто пятьдесят, ибо она была совершенна, а совершенству нет предела (В.Ерофеев).</p>
+
+      <p>Хорошо идти, когда зовут. Ужасно — когда не зовут. Однако лучше всего, когда зовут, а ты не идёшь (С.Довлатов).</p>
+
+      <p>Замечательный день сегодня. То ли чай пойти выпить, то ли повеситься (А.Чехов).</p>
+    </div>
+    <h3>Дискография группы Pink Floyd</h3>
+    <table>
+      <tr>
+        <td>1</td>
+        <td>Atom Heart Mother</td>
+        <td>10 октября 1970</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>LP, CD</td>
+        <td>Золотой (USA)</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Meddle</td>
+        <td>30 октября 1971</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>Vinyl, кассета, CD</td>
+        <td>Платиновый (USA)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Obscured by Clouds</td>
+        <td>3 июня 1972</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>LP, кассета, CD</td>
+        <td>Золотой (USA), Серебряный (GBR)</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>The Dark Side</td>
+        <td>17 марта 1973</td>
+        <td>Harvest, Capitol, EMI</td>
+        <td>LP, кассета, CD, SACD</td>
+        <td>Платиновый (USA), Платиновый (GBR), Бриллиантовый (CAN)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Wish You Were</td>
+        <td>15 сентября 1975</td>
+        <td>Harvest, EMI, Columbia, Capitol</td>
+        <td>LP, 8-track, кассета, CD, SACD</td>
+        <td>Платиновый (USA), Золотой (GBR), Платиновый (CAN)</td>
+      </tr>
+    </table>
+
+    <h3>Ваш отзыв о статье</h3>
+
+    <form id="myform">
+      Имя <input name="name" type="text" value="Фауст" /><br /><br />
+      Логин <input name="login" type="text" value="master" /><br /><br />
+      Пароль <input name="pwd" type="password" value="12345" /><br /><br />
+    </form>
+
+    <footer>
+      <h3 align="center">МпК, 2026</h3>
+    </footer>
+  </body>
+  <script>
+    let table = document.querySelector('table');
+    console.log('=== Таблица (элемент DOM) ===');
+    console.log(table);
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      let ol = document.querySelector('ol');
+      let items = Array.from(ol.children);
+
+      // Собираем текстовые узлы первого уровня
+      let titles = items.map((li) => {
+        for (let node of li.childNodes) {
+          if (node.nodeType === Node.TEXT_NODE && node.nodeValue.trim() !== '') {
+            return node.nodeValue.trim();
+          }
+        }
+        return '';
+      });
+
+      // Заданный порядок из задания
+      let order = ['Криминальное чтиво:', 'Зеленая миля:', 'Побег из Шоушенка:', 'Бойцовский клуб:', 'Форрест Гамп:'];
+
+      // Сортируем по заданному порядку
+      titles.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+
+      console.log('=== Вывод в заданном порядке ===');
+      titles.forEach((title, index) => {
+        console.log(`${index + 1}. "${title}"`);
+      });
+    });
+  </script>
+</html>

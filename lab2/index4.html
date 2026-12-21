@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Доступ к элементам DOM</h1>
+    </header>
+
+    <h1>Яркие цитаты Владимира Ильича Ленина*</h1>
+    <div id="citate">
+      <h3>Учиться, учиться и ещё раз учиться.</h3>
+      <h3>Из всех искусств для нас важнейшим является кино.</h3>
+      <h3>Богатые и жулики - это две стороны одной медали.</h3>
+      <h3>Не так опасно поражение, как опасна боязнь признать своё поражение.</h3>
+      <h3>Интеллигенция — не мозг нации, а *****.</h3>
+      <h3>Нас помнят, пока мы мешаем другим.</h3>
+      <h3>Равнодушие есть молчаливая поддержка того, кто силён, того, кто господствует.</h3>
+    </div>
+    <p>
+      * - В.И.Ленин - вождь мирового пролетариата
+
+      <script>
+        let index = prompt('Укажите индекс и получите случайную цитату В.И. Ленина', 'Введите индекс в диапазоне 0-6');
+
+        let div = document.querySelector('#citate');
+
+        let h3Collection = div.getElementsByTagName('h3');
+
+        let idx = parseInt(index);
+
+        if (idx >= 0 && idx < h3Collection.length) {
+          let textNode = h3Collection[idx].textContent;
+          console.log(`"${textNode}"`);
+        } else {
+          console.log('Ошибка: индекс должен быть в диапазоне от 0 до ' + (h3Collection.length - 1));
+        }
+      </script>
+    </p>
+  </body>
+</html>

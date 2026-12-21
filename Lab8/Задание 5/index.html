@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <script src="data.js"></script>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Массивы и коллекции</h1>
+    </header>
+
+    <script>
+      // массив педагогов
+      let personnel = Array(
+        {
+          id_personnel: 11,
+          surname: 'Бородина',
+          name: 'Ксения',
+          patronymic: 'Алексеевна',
+        },
+        {
+          id_personnel: 23,
+          surname: 'Красикова',
+          name: 'Вера',
+          patronymic: 'Николаевна',
+        },
+        {
+          id_personnel: 53,
+          surname: 'Рыбкина',
+          name: 'Ольга',
+          patronymic: 'Витальевна',
+        },
+        {
+          id_personnel: 44,
+          surname: 'Маркова',
+          name: 'Елизавета',
+          patronymic: 'Андреевна',
+        },
+        {
+          id_personnel: 75,
+          surname: 'Ильчук',
+          name: 'Виталина',
+          patronymic: 'Георгиевна',
+        },
+      );
+
+      let personData = new Map();
+
+      for (let i = 0; i < personnel.length; i++) {
+        let person = personnel[i];
+
+        let personInfo = data.find(function (d) {
+          return d.id_personnel === person.id_personnel;
+        });
+
+        if (personInfo) {
+          personData.set(person, personInfo);
+        }
+      }
+
+      personData.forEach(function (info, person) {
+        document.write('<h2>' + person.surname + ' ' + person.name + ' ' + person.patronymic + '</h2>');
+        document.write('<p><b>Категория:</b> ' + info.category + '</p>');
+        document.write('<p><b>Email:</b> ' + info.email + '</p>');
+        document.write('<p><b>Опыт работы в колледже:</b> ' + info.experience_college + '</p>');
+        document.write('<p><b>Общий опыт работы:</b> ' + info.experience_total + '</p>');
+        document.write('<p><b>Образование:</b> ' + info.level_edu + '</p>');
+        document.write('<p><b>Должность:</b> ' + info.post + '</p>');
+        document.write('<p><b>Сайт:</b> ' + info.site + '</p>');
+        document.write('<hr>');
+      });
+
+      console.log(personData);
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

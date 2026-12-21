@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Красивые города мира</title>
+    <!-- подключаем файл стилей -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- подключаем файл с данными -->
+    <script src="data.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <h1>Самые красивые города мира</h1>
+      </div>
+    </header>
+
+    <main>
+      <div class="content">
+        <div class="row">
+          <!-- место для вставки созданного контента -->
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        let firstCol = document.createElement('div');
+        firstCol.className = 'col';
+
+        let firstImg = document.createElement('img');
+        firstImg.src = obj[0].img;
+        firstImg.alt = obj[0].name;
+
+        let firstTitle = document.createElement('p');
+        firstTitle.textContent = obj[0].name;
+
+        let firstText = document.createElement('p');
+        firstText.textContent = obj[0].text;
+
+        firstCol.appendChild(firstImg);
+        firstCol.appendChild(firstTitle);
+        firstCol.appendChild(firstText);
+
+        let cols = [firstCol];
+
+        for (let i = 1; i < obj.length; i++) {
+          let newCol = firstCol.cloneNode(true);
+
+          let img = newCol.querySelector('img');
+          let title = newCol.querySelectorAll('p')[0];
+          let text = newCol.querySelectorAll('p')[1];
+
+          img.src = obj[i].img;
+          img.alt = obj[i].name;
+          title.textContent = obj[i].name;
+          text.textContent = obj[i].text;
+
+          cols.push(newCol);
+        }
+
+        let row = document.querySelector('.row');
+
+        for (let col of cols) {
+          row.appendChild(col);
+        }
+      });
+    </script>
+  </body>
+</html>

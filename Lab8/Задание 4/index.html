@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <style>
+      table {
+        border-collapse: collapse;
+      }
+      table#tab td {
+        border: 1px solid #c0c0c0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Массивы и коллекции</h1>
+    </header>
+
+    <h2>Дискография группы Pink Floyd</h2>
+
+    <table id="tab">
+      <tr>
+        <td>1</td>
+        <td>Atom Heart Mother</td>
+        <td>10 октября 1970</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>LP, CD</td>
+        <td>Золотой (USA)</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Meddle</td>
+        <td>30 октября 1971</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>Vinyl, кассета, CD</td>
+        <td>Платиновый (USA)</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Obscured by Clouds</td>
+        <td>3 июня 1972</td>
+        <td>EMI, Harvest, Capitol</td>
+        <td>LP, кассета, CD</td>
+        <td>Золотой (USA), Серебряный (GBR)</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>The Dark Side Of The Moon</td>
+        <td>17 марта 1973</td>
+        <td>Harvest, Capitol, EMI</td>
+        <td>LP, кассета, CD, SACD</td>
+        <td>Платиновый (USA), Платиновый (GBR), Бриллиантовый (CAN)</td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>Wish You Were Here</td>
+        <td>15 сентября 1975</td>
+        <td>Harvest, EMI, Columbia, Capitol</td>
+        <td>LP, 8-track, кассета, CD, SACD</td>
+        <td>Платиновый (USA), Золотой (GBR), Платиновый (CAN)</td>
+      </tr>
+    </table>
+
+    <script>
+      let discography = new Map();
+      let rows = document.querySelectorAll('#tab tr');
+
+      for (let i = 0; i < rows.length; i++) {
+        let cells = rows[i].querySelectorAll('td');
+        let cellArray = [];
+
+        for (let j = 0; j < cells.length; j++) {
+          cellArray.push(cells[j].textContent);
+        }
+
+        discography.set(i, cellArray);
+      }
+      console.log(discography);
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

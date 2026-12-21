@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style/style.css" />
+    <title>Преподаватель</title>
+    <script>
+      // инициализируем объект
+      // определяем основные свойства объекта
+      // название объекту можете дать свое
+     let personData = [
+        { key: "fio", value: "Морозова Екатерина Владимировна" },
+        { key: "occupation", value: "Преподаватель специальных дисциплин" },
+        { key: "degree", value: "Высшее" },
+        { key: "education", value: "МГТУ имени Г.И. Носова" },
+        { key: "qual", value: "Инженер-программист инфокоммуникационных систем" },
+        { key: "speciality", value: "Программное обеспечение радиоэлектронных систем" },
+        { key: "discipline1", value: "Основы алгоритмизации и программирования" },
+        { key: "discipline2", value: "Архитектура вычислительных систем" },
+        { key: "category", value: "Высшая категория" },
+        { key: "experience", value: "10" },
+        { key: "email", value: "morozova@mgtu.ru" },
+        { key: "website", value: "https://mgtu.ru/teachers/morozova" }
+      ];
+
+      // добавляем к объекту некоторые дополнительные свойства
+      // значения свойствам назначаем через диалоговое окно prompt
+      // ...
+      let expItem = personData.find(item => item.key === "experience");
+      expItem.value = prompt("Введите стаж работы (в годах):", expItem.value) || "Не указан";
+
+      let emailItem = personData.find(item => item.key === "email");
+      emailItem.value = prompt("Введите E-mail преподавателя:", emailItem.value) || "Не указан";
+
+      let siteItem = personData.find(item => item.key === "website");
+      siteItem.value = prompt("Введите адрес персонального сайта:", siteItem.value) || "Не указан";
+      // формируем форматированную строку
+      // инкапсулируем в строку данные объекта
+       function getData(fieldKey) {
+        let found = personData.find(item => item.key === fieldKey);
+        return found ? found.value : "";
+      }
+      let htmlLines = [
+        '<h1>' + getData("fio") + '</h1>',
+        '<h2>' + getData("occupation") + '</h2>',
+        '<hr class="info__hr" />',
+        '<h3>Основная информация:</h3>',
+        '<ul class="info__list">',
+        '<li><span class="info__item">Уровень образования: </span>' + getData("degree") + '</li>',
+        '<li><span class="info__item">Образование: </span>' + getData("education") + '</li>',
+        '<li><span class="info__item">Квалификация: </span>' + getData("qual") + '</li>',
+        '<li><span class="info__item">Специализация: </span>' + getData("speciality") + '</li>',
+        '<li><span class="info__item">Преподаваемые дисциплины:</span><ul><li>' + getData("discipline1") + '</li><li>' + getData("discipline2") + '</li></ul></li>',
+        '</ul>',
+        '<h3>Дополнительная информация:</h3>',
+        '<ul class="info__list">',
+        '<li><span class="info__item">Категория: </span>' + getData("category") + '</li>',
+        '<li><span class="info__item">Стаж: </span>' + getData("experience") + ' лет</li>',
+        '<li><span class="info__item">E-mail: </span><a href="mailto:' + getData("email") + '">' + getData("email") + '</a></li>',
+        '<li><span class="info__item">Персональный сайт: </span><a href="' + getData("website") + '" target="_blank">' + getData("website") + '</a></li>',
+        '</ul>'
+      ];
+    </script>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="header__nav">
+        <ul class="header__list">
+          <li class="header__item">
+            <a href="#" class="header__link">О проекте</a>
+          </li>
+          <li class="header__item">
+            <a href="#" class="header__link">Курсы</a>
+          </li>
+          <li class="header__item">
+            <a href="#" class="header__link">Преподаватели</a>
+          </li>
+          <li class="header__item">
+            <a href="#" class="header__link">Контакты</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="foto">
+        <img src="img/no-image.jpg" class="foto_pic" alt="упс..." />
+      </section>
+
+      <section class="info">
+        <script>
+          // 4. Выводим каждую строку массива в браузер с помощью document.write
+          // Скрипт находится внутри section, поэтому контент вставится именно сюда, не ломая страницу
+          for (let i = 0; i < htmlLines.length; i++) {
+            document.write(htmlLines[i] + "\n");
+          }
+        </script>
+      </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__info">Все права защищены. 2026</div>
+    </footer>
+  </body>
+</html>

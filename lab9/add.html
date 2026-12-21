@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Массивы и коллекции</h1>
+    </header>
+
+    <h2 align="center">Добавление товара</h2>
+
+    <div class="wrapper">
+      <a href="index.html">Назад к каталогу товаров</a>
+    </div>
+
+    <script>
+      let products = JSON.parse(localStorage.getItem('products')) || [];
+
+      let title = prompt('Введите название товара');
+
+      if (title !== null && title.trim() !== '') {
+        let desc = prompt('Введите описание товара');
+        let price = prompt('Введите цену товара');
+        let imgPath = prompt('Введите путь к изображению');
+
+        products.push({
+          title: title,
+          desc: desc,
+          price: price,
+          img: imgPath,
+        });
+
+        localStorage.setItem('products', JSON.stringify(products));
+
+        alert('Товар «' + title + '» добавлен в каталог!');
+      }
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

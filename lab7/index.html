@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Управляющие конструкции</h1>
+    </header>
+
+    <h2>Введите логин и пароль</h2>
+
+    <a class="link" href="profile.html">Отправить</a>
+
+    <script>
+      let login = prompt('Введите логин');
+      let password = prompt('Введите пароль');
+
+      let user = {
+        login: login,
+        password: password,
+      };
+
+      window.name = JSON.stringify(user);
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

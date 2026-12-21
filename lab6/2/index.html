@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Управляющие конструкции</h1>
+    </header>
+
+    <script>
+      let teams = {
+        id: 1,
+        name: 'Aerosmith',
+        alias: 'aerosmith',
+        country: 'США',
+        content: 'Группа Aerosmith ...',
+        date: 1970,
+        style: 'хард-рок',
+        link: 'https://ru.wikipedia.org/wiki/Aerosmith',
+        albums: [
+          ['Aerosmith', 8, 1973] /* название, количество композиций, дата выхода */,
+          ['Rocks', 9, 1976],
+          ['Toys in the Attic', 9, 1975],
+        ],
+      };
+
+      let html = `<div class="card">`;
+
+      for (let key in teams) {
+        if (Array.isArray(teams[key])) {
+          html += `<div class="row"><span class="label">Альбомы:</span><ul>`;
+          for (let album of teams[key]) {
+            html += `<li>${album[0]} — ${album[1]} композиций, ${album[2]} г.</li>`;
+          }
+          html += `</ul></div>`;
+        } else if (key === 'name') {
+          html += `<h2>${teams[key]}</h2>`;
+        } else if (key === 'link') {
+          html += `<div class="row"><span class="label">Подробнее:</span>
+                 <a href="${teams[key]}">${teams[key]}</a></div>`;
+        } else {
+          html += `<div class="row"><span class="label">${key}:</span> ${teams[key]}</div>`;
+        }
+      }
+
+      html += `</div>`;
+
+      // вставляем карточку сразу после тега <script>
+      document.currentScript.insertAdjacentHTML('afterend', html);
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

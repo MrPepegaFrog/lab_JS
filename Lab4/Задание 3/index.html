@@ -1,0 +1,91 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <style>
+      * {
+        font-family: sans-serif;
+      }
+
+      .wrapper {
+        width: 80%;
+        margin: 2% auto;
+      }
+
+      .flexible {
+        display: flex;
+      }
+
+      .col-6 {
+        width: 50%;
+      }
+
+      img {
+        width: 90%;
+      }
+
+      .specifications p {
+        border-bottom: 1px dotted gray;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">JSON представление данных</h1>
+    </header>
+
+    <div id="content"></div>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+    <script src="car.js"></script>
+    <script>
+      let cars = JSON.parse(carJSON);
+
+      let content = document.getElementById('content');
+
+      let wrapper = document.createElement('div');
+      wrapper.className = 'wrapper';
+
+      let h2 = document.createElement('h2');
+      h2.textContent = 'Автомобили Toyota';
+      wrapper.appendChild(h2);
+
+      cars.toyota.forEach((car) => {
+        let carDiv = document.createElement('div');
+        carDiv.className = 'flexible';
+        carDiv.style.marginBottom = '20px';
+        carDiv.style.borderBottom = '2px solid lightgray';
+        carDiv.style.paddingBottom = '10px';
+
+        let imgDiv = document.createElement('div');
+        imgDiv.className = 'col-6';
+        let img = document.createElement('img');
+        img.src = car.image;
+        img.alt = car.model;
+        imgDiv.appendChild(img);
+
+        let specDiv = document.createElement('div');
+        specDiv.className = 'col-6 specifications';
+
+        specDiv.innerHTML = `
+				<p><strong>ID:</strong> ${car.id}</p>
+				<p><strong>Модель:</strong> ${car.model}</p>
+				<p><strong>Тип ДВС:</strong> ${car.engineType}</p>
+				<p><strong>Мощность л.с.:</strong> ${car.power}</p>
+				<p><strong>Расположение цилиндров:</strong> ${car.cylinderArrangement}</p>
+				<p><strong>Рабочий объем:</strong> ${car.workingVolume}</p>
+				<p><strong>Число цилиндров:</strong> ${car.cylinders}</p>
+			`;
+
+        carDiv.appendChild(imgDiv);
+        carDiv.appendChild(specDiv);
+        wrapper.appendChild(carDiv);
+      });
+
+      content.appendChild(wrapper);
+    </script>
+  </body>
+</html>

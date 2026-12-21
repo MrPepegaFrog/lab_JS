@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" href="style/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Массивы и коллекции</h1>
+    </header>
+
+    <h2 align="center">Каталог товаров</h2>
+
+    <div class="wrapper">
+      <!-- блок вывода статичных карточек -->
+      <div id="cards">
+        <div class="card col-4 card_hover">
+          <div class="card__image__short">
+            <img src="images/logitech-K120.jpg" alt="" />
+          </div>
+          <div class="card__text">
+            <p class="card__text-title">Клавиатура Logitech K120</p>
+            <p>Мембранная, Проводная, USB, Черный</p>
+          </div>
+          <div class="card__cost">
+            <h5>2 035 ₽</h5>
+            <button href="#">Купить</button>
+          </div>
+        </div>
+
+        <div class="card col-4 card_hover">
+          <div class="card__image__short">
+            <img src="images/Samsung-MZ-77E500BW.jpg" class="w-100 h-100" alt="" />
+          </div>
+          <div class="card__text">
+            <p class="card__text-title">Накопитель SSD 2.5'' Samsung MZ-77E500BW</p>
+            <p>870 EVO 500GB SATA 6Gb/s V-NAND 3bit MLC 560/530MB/s IOPS 98K/88K MTBF 1.5M</p>
+          </div>
+          <div class="card__cost">
+            <h5>4 654 ₽</h5>
+            <button href="#">Купить</button>
+          </div>
+        </div>
+
+        <div class="card col-4 card_hover">
+          <div class="card__image__short">
+            <img src="images/Samsung-MZ-V8P1T0BW.jpg" class="w-100 h-100" alt="" />
+          </div>
+          <div class="card__text">
+            <p class="card__text-title">Накопитель SSD M.2 2280 Samsung MZ-V8P1T0BW</p>
+            <p>980 PRO 1TB PCIe Gen 4.0 x4 NVMe V-NAND 3-bit MLC 7000/5000MB/s IOPs 1000K/1000K MTBF 1.5M</p>
+          </div>
+          <div class="card__cost">
+            <h5>9 364 ₽</h5>
+            <button href="#">Купить</button>
+          </div>
+        </div>
+
+        <!-- место вывода карточек из веб-хранилища -->
+      </div>
+      <!-- // #cards -->
+    </div>
+    <!-- // .wrapper -->
+
+    <div class="add">
+      <a href="add.html">Добавить товар</a>
+    </div>
+
+    <script>
+      let products = JSON.parse(localStorage.getItem('products')) || [];
+
+      let cards = document.getElementById('cards');
+
+      products.forEach(function (item) {
+        let card = document.createElement('div');
+        card.className = 'card col-4 card_hover';
+
+        card.innerHTML =
+          '<div class="card__image__short">' +
+          '<img src="' +
+          item.img +
+          '" alt="">' +
+          '</div>' +
+          '<div class="card__text">' +
+          '<p class="card__text-title">' +
+          item.title +
+          '</p>' +
+          '<p>' +
+          item.desc +
+          '</p>' +
+          '</div>' +
+          '<div class="card__cost">' +
+          '<h5>' +
+          formatPrice(item.price) +
+          ' ₽</h5>' +
+          '<button>Купить</button>' +
+          '</div>';
+
+        cards.appendChild(card);
+      });
+
+      function formatPrice(price) {
+        let n = Number(String(price).replace(/\s/g, ''));
+        return isNaN(n) ? price : n.toLocaleString('ru-RU');
+      }
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

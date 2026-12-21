@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Управляющие конструкции</h1>
+    </header>
+
+    <script>
+      let teams = {
+        id: 1,
+        name: 'Aerosmith',
+        alias: 'aerosmith',
+        country: 'США',
+        content: 'Группа Aerosmith ...',
+        date: 1970,
+        style: 'хард-рок',
+        link: 'https://ru.wikipedia.org/wiki/Aerosmith',
+      };
+
+      for (let key in teams) {
+        document.write(`<input type="text" name="${key}" value="${teams[key]}"><br>`);
+        document.write('</br>');
+      }
+      document.write('<button>Редактировать</button>');
+      document.write('</form>');
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

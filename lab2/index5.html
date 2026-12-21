@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header>
+      <h1 align="center">Добавьте в мировую сокровищницу мыслей и свое высказывание ;)</h1>
+    </header>
+
+    <h2>Цитаты великих</h2>
+    <div id="citate">
+      <p>Стремитесь не к успеху, а к ценностям, которые он дает (Альберт Эйнштейн).</p>
+      <p>Наука — это организованные знания, мудрость — это организованная жизнь (Иммануил Кант).</p>
+      <p>Если вы думаете, что на что-то способны, вы правы; если думаете, что у вас ничего не получится - вы тоже правы (Генри Форд).</p>
+      <p><!-- место для вашей цитаты --></p>
+    </div>
+
+    <footer>
+      <h3 align="center">МпК, 2026</h3>
+    </footer>
+
+    <script>
+      // Запрашиваем цитату у пользователя
+      let userQuote = prompt(
+        'Введите вашу цитату в формате:\nТекст цитаты (Автор)',
+        'Например: Единственный способ делать великие дела — любить то, что вы делаете (Стив Джобс)',
+      );
+
+      if (userQuote !== null && userQuote.trim() !== '') {
+        let div = document.querySelector('#citate');
+
+        let pElements = div.getElementsByTagName('p');
+        let targetP = pElements[pElements.length - 1];
+
+        targetP.textContent = userQuote;
+
+        console.log('Добавлена новая цитата: ' + userQuote);
+      } else {
+        console.log('Пользователь отменил ввод или не ввел текст');
+      }
+    </script>
+  </body>
+</html>

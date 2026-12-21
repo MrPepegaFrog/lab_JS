@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <script src="clothes.js"></script>
+  <body>
+    <header>
+      <h1 align="center">Управляющие конструкции</h1>
+    </header>
+
+    <div id="content"></div>
+
+    <script>
+      const labels = {
+        id: 'Идентификатор',
+        brand: 'Бренд',
+        colour: 'Цвет',
+        country: 'Страна',
+        hood: 'Капюшон',
+        size: 'Размер',
+        price: 'Цена',
+      };
+
+      let html = '';
+
+      for (let item of order) {
+        html += `<div class="item">`;
+
+        html += `<div><h3>${item.title}</h3>`;
+
+        for (let key in item) {
+          if (key in labels) {
+            const cls = key === 'price';
+            html += `<div style="display: flex; gap: 10px; align-items: center;">`;
+            html += `<strong>${labels[key]}:</strong><p${cls}>${item[key]}</p>`;
+            html += `</div>`;
+          }
+        }
+        html += `<img src="images/${item.image}" alt="${item.title}" class="images">`;
+        html += `</div></div>`;
+      }
+
+      document.getElementById('content').innerHTML = html;
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>
