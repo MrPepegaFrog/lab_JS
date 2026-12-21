@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Живи ярко, одевайся стильно</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="shop"><h1 class="h1shop">Онлайн-магазин SHOPPING</h1></a>
+      <a href="shopcase.html" id="shopcase" class="icon"><img src="media/sc.png" class="icon" alt="Корзина" id="basket" /></a>
+    </header>
+
+    <div class="container">
+      <div class="product">
+        <div id="t-001">
+          <h2>Толстовка "bezhevaya"</h2>
+          <img class="product_photo" src="media/hudak.webp" alt="Фото товара" />
+          <p>Цвет: <span>Бежевый</span></p>
+          <p>Размер: <span>XL</span></p>
+          <p>Рос. размер: <span>51</span></p>
+          <p>Страна: <span>Китай</span></p>
+          <p>Пол: <span>Женский</span></p>
+          <p>Стиль: <span>Повседневный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+      <div class="product">
+        <div id="t-002">
+          <h2>Куртка "Tastex"</h2>
+          <img class="product_photo" src="media/jacket.webp" alt="Фото товара" />
+          <p>Цвет: <span>Черный</span></p>
+          <p>Размер: <span>XS</span></p>
+          <p>Рос. размер: <span>46</span></p>
+          <p>Страна: <span>Россия</span></p>
+          <p>Пол: <span>Женский</span></p>
+          <p>Стиль: <span>Повседневный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+      <div class="product">
+        <div id="t-003">
+          <h2>Пуловер "Best Tricotage"</h2>
+          <img class="product_photo" src="media/pulover.webp" alt="Фото товара" />
+          <p>Цвет: <span>Зеленый</span></p>
+          <p>Размер: <span>XL</span></p>
+          <p>Рос. размер: <span>52</span></p>
+          <p>Страна: <span>Узбекистан</span></p>
+          <p>Пол: <span>Мужской</span></p>
+          <p>Стиль: <span>Повседневный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+      <div class="product">
+        <div id="t-004">
+          <h2>Костюм классический</h2>
+          <img class="product_photo" src="media/suit.webp" alt="Фото товара" />
+          <p>Цвет: <span>Синий</span></p>
+          <p>Размер: <span>XL</span></p>
+          <p>Рос. размер: <span>52</span></p>
+          <p>Страна: <span>Индия</span></p>
+          <p>Пол: <span>Мужской</span></p>
+          <p>Стиль: <span>Офисный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+      <div class="product">
+        <div id="t-005">
+          <h2>Носки с лягушками</h2>
+          <img class="product_photo" src="media/socks.webp" alt="Фото товара" />
+          <p>Цвет: <span>Белый</span></p>
+          <p>Размер: <span>Универс.</span></p>
+          <p>Рос. размер: <span>Универс.</span></p>
+          <p>Страна: <span>Япония</span></p>
+          <p>Пол: <span>Унисекс</span></p>
+          <p>Стиль: <span>Повседневный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+      <div class="product">
+        <div id="t-006">
+          <h2>Футболка "Гос Линг"</h2>
+          <img class="product_photo" src="media/gosl.webp" alt="Фото товара" />
+          <p>Цвет: <span>Черный</span></p>
+          <p>Размер: <span>M</span></p>
+          <p>Рос. размер: <span>47</span></p>
+          <p>Страна: <span>Россия</span></p>
+          <p>Пол: <span>Унисекс</span></p>
+          <p>Стиль: <span>Повседневный</span></p>
+          <input type="checkbox" name="product" />
+        </div>
+      </div>
+    </div>
+
+    <script>
+      function getCardData(card) {
+        const img = card.querySelector('img.product_photo');
+
+        let name = card.querySelector('h2, h3, h4, h5')?.textContent.trim();
+
+        let ps = [...card.querySelectorAll('p')].map((p) => p.textContent.trim()).filter(Boolean);
+
+        let specs;
+        if (name) {
+          specs = ps;
+        } else {
+          name = ps.shift();
+          specs = ps;
+        }
+
+        return {
+          name: name || 'Товар',
+          img: img ? img.getAttribute('src') : '',
+          specs: specs,
+        };
+      }
+
+      function initBasket() {
+        const basket =
+          document.getElementById('basket') ||
+          document.querySelector('a[href="shopcase.html"]') ||
+          document.querySelector('img.icon[alt*="орзина"]');
+
+        if (!basket) {
+          console.warn('Не найдена иконка корзины — добавьте ей id="basket" или href="shopcase.html"');
+          return;
+        }
+
+        basket.addEventListener('click', function (e) {
+          e.preventDefault();
+
+          const cards = document.querySelectorAll('.product');
+          const chosen = [];
+
+          cards.forEach((card) => {
+            const cb = card.querySelector('input[type="checkbox"]');
+            if (cb && cb.checked) {
+              chosen.push(getCardData(card));
+            }
+          });
+
+          if (chosen.length === 0) {
+            alert('Выберите хотя бы один товар!');
+            return;
+          }
+
+          localStorage.setItem('cartItems', JSON.stringify(chosen));
+
+          window.location.href = 'shopcase.html';
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initBasket);
+    </script>
+  </body>
+</html>

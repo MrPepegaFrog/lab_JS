@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Живи ярко, одевайся стильно</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a href="index.html" class="shop"><h1 class="h1shop">Онлайн-магазин SHOPPING</h1></a>
+    </header>
+
+    <div id="con" class="container"></div>
+    <div class="container" id="cart"></div>
+    <div class="container">
+      <button class="obutt" onclick="alert('Деньги гони!')">Оформить заказ</button>
+    </div>
+
+    <script>
+      function renderCart() {
+        const box = document.getElementById('cart');
+        const raw = localStorage.getItem('cartItems');
+
+        if (!raw || raw === '[]') {
+          box.innerHTML = '<p>Ваша корзина пуста.</p>';
+          return;
+        }
+
+        const items = JSON.parse(raw);
+
+        items.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'product';
+
+          const imgHtml = item.img ? `<img src="${item.img}" alt="${item.name}" class="product_photo">` : '';
+
+          const specsHtml = item.specs
+            .map((s) => {
+              const [label, ...rest] = s.split(':');
+              return rest.length ? `<p>${label}: <span>${rest.join(':').trim()}</span></p>` : `<p>${s}</p>`;
+            })
+            .join('');
+
+          card.innerHTML = `
+                ${imgHtml}
+                <div>
+                    <h3>${item.name}</h3>
+                    ${specsHtml}
+                </div>
+            `;
+          box.appendChild(card);
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+  </body>
+</html>
