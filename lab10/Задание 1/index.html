@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <header align="center">
+      <h1>События и обработка событий</h1>
+    </header>
+
+    <div class="content">
+      <table>
+        <tbody>
+          <tr>
+            <td>Код</td>
+            <td>Откуда</td>
+            <td>Дата и время вылета</td>
+            <td>Куда</td>
+            <td>Дата и время прилета</td>
+            <td>Цена</td>
+            <td></td>
+          </tr>
+          <tr>
+            <td>SU 13</td>
+            <td>Санкт-Петербург, Пулково LED</td>
+            <td>20-09-2022, 12:13</td>
+            <td>Москва, Шереметьево SVO</td>
+            <td>20-09-2022, 13:22</td>
+            <td>4 970&#8381;</td>
+            <td>
+              <input type="checkbox" name="select" />
+            </td>
+          </tr>
+          <tr>
+            <td>N4 239</td>
+            <td>Санкт-Петербург, Пулково LED</td>
+            <td>21-09-2022, 11:30</td>
+            <td>Магас, Магас IGT</td>
+            <td>21-09-2022, 15:55</td>
+            <td>4 698&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>ZF 8871</td>
+            <td>Москва, Внуково VKO</td>
+            <td>24-09-2022, 00:30</td>
+            <td>Анталья, Анталья AYT</td>
+            <td>24-09-2022, 05:25</td>
+            <td>25 713&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>RT 612</td>
+            <td>Волгоград, Гумрак VOG</td>
+            <td>24-09-2022, 08:05</td>
+            <td>Самара, Курумоч KUF</td>
+            <td>24-09-2022, 10:30</td>
+            <td>6 722&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>N4 750</td>
+            <td>Сочи, Сочи AER</td>
+            <td>20-09-2022, 03:05</td>
+            <td>Киров, Победилово KVX</td>
+            <td>20-09-2022, 06:30</td>
+            <td>10 930&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>UT 6426</td>
+            <td>Нарьян-Мар, Нарьян-Мар NNM</td>
+            <td>23-09-2022, 17:00</td>
+            <td>Уфа, Уфа UFA</td>
+            <td>23-09-2022, 21:20</td>
+            <td>11 781&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>U6 2953</td>
+            <td>Екатеринбург, Кольцово SVX</td>
+            <td>30-10-2022, 02:45</td>
+            <td>Душанбе, Душанбе DYU</td>
+            <td>30-10-2022, 06:05</td>
+            <td>9 445&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>U6 405</td>
+            <td>Самара, Курумоч KUF</td>
+            <td>27-09-2022, 10:25</td>
+            <td>Минеральные Воды, Минеральные Воды MRV</td>
+            <td>27-09-2022, 12:10</td>
+            <td>3 286&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>A4 864</td>
+            <td>Баку, им. Гейдара Алиева GYD</td>
+            <td>26-09-2022, 12:10</td>
+            <td>Астрахань, Астрахань ASF</td>
+            <td>26-09-2022, 13:40</td>
+            <td>7 703&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+          <tr>
+            <td>WZ 1102</td>
+            <td>Актау, Актау SCO</td>
+            <td>20-09-2022, 14:50</td>
+            <td>Екатеринбург, Кольцово SVX</td>
+            <td>20-09-2022, 16:55</td>
+            <td>16 764&#8381;</td>
+            <td><input type="checkbox" name="select" /></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        <button id="order">Оформить заказ</button>
+      </p>
+
+      <div id="console"></div>
+    </div>
+
+    <script>
+      const orderBtn = document.querySelector('button');
+
+      orderBtn.addEventListener('click', function () {
+        const checkedCheckboxes = document.querySelectorAll('input[type="checkbox"]:checked');
+
+        if (checkedCheckboxes.length === 0) {
+          alert('Пожалуйста, выберите хотя бы один рейс.');
+          return;
+        }
+
+        let resultHTML = '<h3>Вы выбрали следующий рейс(ы)</h3>';
+
+        checkedCheckboxes.forEach(function (checkbox) {
+          const row = checkbox.closest('tr');
+
+          const cells = row.querySelectorAll('td');
+
+          const code = cells[0].innerText.trim();
+          const from = cells[1].innerText.trim();
+          const depDate = cells[2].innerText.trim();
+          const to = cells[3].innerText.trim();
+          const arrDate = cells[4].innerText.trim();
+          const price = cells[5].innerText.trim();
+
+          resultHTML += `
+                <div style="border-bottom: 1px solid #ccc; padding: 10px 0;">
+                    <p><strong>Код:</strong> ${code}</p>
+                    <p><strong>${from} - ${to}</strong></p>
+                    <p>Дата вылета: ${depDate}</p>
+                    <p>Дата прилета: ${arrDate}</p>
+                    <p>Цена: ${price}</p>
+                </div>
+            `;
+        });
+
+        showResultModal(resultHTML);
+      });
+
+      function showResultModal(content) {
+        const overlay = document.createElement('div');
+        overlay.style.position = 'fixed';
+        overlay.style.top = '0';
+        overlay.style.left = '0';
+        overlay.style.width = '100%';
+        overlay.style.height = '100%';
+        overlay.style.background = 'rgba(0,0,0,0.5)';
+        overlay.style.display = 'flex';
+        overlay.style.justifyContent = 'center';
+        overlay.style.alignItems = 'center';
+        overlay.style.zIndex = '1000';
+
+        const modal = document.createElement('div');
+        modal.style.background = '#fff';
+        modal.style.padding = '20px';
+        modal.style.borderRadius = '8px';
+        modal.style.maxWidth = '600px';
+        modal.style.maxHeight = '80vh';
+        modal.style.overflowY = 'auto';
+        modal.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+        modal.innerHTML = content;
+
+        const closeBtn = document.createElement('button');
+        closeBtn.innerText = 'Закрыть';
+        closeBtn.style.marginTop = '15px';
+        closeBtn.style.padding = '5px 15px';
+        closeBtn.style.cursor = 'pointer';
+        closeBtn.onclick = function () {
+          document.body.removeChild(overlay);
+        };
+
+        modal.appendChild(closeBtn);
+        overlay.appendChild(modal);
+        document.body.appendChild(overlay);
+      }
+    </script>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>

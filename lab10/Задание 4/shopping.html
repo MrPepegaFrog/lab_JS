@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Корзина товаров</title>
+    <style>
+      .cart-item {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin: 10px auto;
+        width: 600px;
+        display: flex;
+        align-items: center;
+        background-color: #f9f9f9;
+      }
+      .cart-img-placeholder {
+        width: 150px;
+        height: 100px;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 20px;
+        color: #555;
+      }
+      .cart-img {
+        width: 180px;
+        height: 120px;
+        object-fit: cover;
+        margin-right: 20px;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <header align="center"><h1>Корзина товаров</h1></header>
+
+    <div id="cart-container"></div>
+
+    <script>
+      const params = new URLSearchParams(window.location.search);
+
+      const rawData = params.get('data');
+
+      const container = document.getElementById('cart-container');
+
+      if (rawData) {
+        try {
+          const items = JSON.parse(decodeURIComponent(rawData));
+
+          items.forEach((item) => {
+            const itemDiv = document.createElement('div');
+            itemDiv.className = 'cart-item';
+
+            itemDiv.innerHTML = `
+        <img src="${item.img}" alt="${item.name}" class="cart-img">
+        <div>
+            <h2>${item.name}</h2>
+            <p>${item.desc}</p>
+            <p><strong>Цена: ${item.price}</strong></p>
+        </div>
+    `;
+
+            container.appendChild(itemDiv);
+          });
+        } catch (e) {
+          console.error('Ошибка чтения данных корзины', e);
+          container.innerHTML = '<p>Ошибка загрузки данных.</p>';
+        }
+      } else {
+        container.innerHTML = "<p style='text-align:center'>Ваша корзина пуста.</p>";
+      }
+    </script>
+
+    <footer align="center"><h3>Многопрофильный колледж</h3></footer>
+  </body>
+</html>

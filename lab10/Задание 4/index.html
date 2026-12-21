@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title>Программирование в среде JavaScript</title>
+    <style>
+      .product-card {
+        border: 1px solid #ccc;
+        padding: 15px;
+        margin: 10px auto;
+        width: 600px;
+        display: flex;
+        align-items: center;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      }
+      .product-img {
+        width: 200px;
+        margin-right: 20px;
+      }
+      .product-info {
+        flex-grow: 1;
+      }
+      .checkbox-container {
+        margin-top: 10px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header align="center"><h1>События и обработка событий</h1></header>
+
+    <div class="product-card">
+      <img src="img/1.jpg" alt="MSI Katana" class="product-img" />
+
+      <div class="product-info">
+        <h2>MSI Katana</h2>
+        <p>
+          Разрешение экрана: Full HD (1920x1080)<br />
+          Цвет: черный<br />
+          Процессор: Intel Core i5-12450H<br />
+          Видеокарта: GeForce RTX 4060 для ноутбуков 8 ГБ<br />
+          Оперативная память: RAM 16 ГБ<br />
+          Цена: 110 999 ₽
+        </p>
+
+        <div class="checkbox-container">
+          <label>
+            <input
+              type="checkbox"
+              class="item-checkbox"
+              data-name="MSI Katana"
+              data-price="110 999 ₽"
+              data-desc="Разрешение экрана: Full HD (1920x1080)<br>Оперативная память: RAM 16 ГБ"
+              data-img="img/1.jpg"
+            />
+            /> Добавить в корзину
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="img/2.jpg" alt="MSI Katana 17" class="product-img" />
+      <div class="product-info">
+        <h2>MSI Katana 17</h2>
+        <p>
+          Разрешение экрана: Full HD (1920x1080)<br />
+          Цвет: черный<br />
+          Процессор: Intel Core i5-12450H<br />
+          Видеокарта: GeForce RTX 4050 для ноутбуков 8 ГБ<br />
+          Оперативная память: RAM 16 ГБ<br />
+          Цена: 91 799 ₽
+        </p>
+
+        <div class="checkbox-container">
+          <label>
+            <input
+              type="checkbox"
+              class="item-checkbox"
+              data-name="MSI Katana 17"
+              data-price="91 799 ₽"
+              data-desc="Разрешение экрана: Full HD (1920x1080)<br>Оперативная память: RAM 16 ГБ"
+              data-img="img/2.jpg"
+            />
+            /> Добавить в корзину
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px">
+      <button onclick="goToCart()" style="padding: 10px 20px; font-size: 16px; cursor: pointer">Перейти в корзину</button>
+    </div>
+
+    <script>
+      function goToCart() {
+        const checkboxes = document.querySelectorAll('.item-checkbox:checked');
+
+        if (checkboxes.length === 0) {
+          alert('Выберите хотя бы один товар!');
+          return;
+        }
+
+        let cartData = [];
+        checkboxes.forEach((cb) => {
+          cartData.push({
+            name: cb.dataset.name,
+            price: cb.dataset.price,
+            desc: cb.dataset.desc,
+            img: cb.dataset.img,
+          });
+        });
+
+        const jsonString = JSON.stringify(cartData);
+
+        const encodedData = encodeURIComponent(jsonString);
+
+        window.location.href = `shopping.html?data=${encodedData}`;
+      }
+    </script>
+
+    <footer align="center"><h3>Многопрофильный колледж</h3></footer>
+  </body>
+</html>

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Программирование в среде JavaScript</title>
+  </head>
+  <body>
+    <header align="center">
+      <h1>События и обработка событий</h1>
+    </header>
+
+    <script>
+      let users = [];
+
+      let login = '';
+      let email = '';
+      let pwd = '';
+
+      function fnAddUser() {
+        users.push({
+          login: login,
+          email: email,
+          pwd: pwd,
+        });
+
+        document.getElementById('inpLogin').value = '';
+        document.getElementById('inpEmail').value = '';
+        document.getElementById('inpPwd').value = '';
+        login = '';
+        email = '';
+        pwd = '';
+      }
+
+      function fnOutUsers() {
+        console.log(users);
+      }
+    </script>
+
+    <!-- форма добавления пользователя -->
+    <form
+      onsubmit="
+        fnAddUser();
+        return false;
+      "
+    >
+      Логин: <input type="text" id="inpLogin" oninput="login = this.value" />
+      <p>
+        E-mail: <input type="text" id="inpEmail" oninput="email = this.value" />
+        <p>
+          Пароль: <input type="text" id="inpPwd" oninput="pwd = this.value" />
+          <p>
+            <button>Добавить пользователя</button>
+          </p>
+        </p>
+      </p>
+    </form>
+
+    <p><button onclick="fnOutUsers()">Вывести список</button></p>
+
+    <footer align="center">
+      <h3>Многопрофильный колледж</h3>
+    </footer>
+  </body>
+</html>
